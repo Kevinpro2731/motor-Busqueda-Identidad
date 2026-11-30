@@ -1,0 +1,104 @@
+﻿=== PRUEBA DE ESTRES DEL MOTOR DE IDENTIDAD ===
+Fecha: 2026-11-29 23:57
+Equipo: Intel Core i3-8130U, 8 GB RAM, SSD, Windows 10 | .NET 8 Release | SQL Server 2025
+
+1. CARGA INICIAL DESDE SQL SERVER
+   Registros cargados:     1000000
+   Tiempo de carga:        7766 ms
+   Memoria Hash + AVL:     251.9 MB
+   Nombres distintos:      8000 | Altura AVL: 16
+
+2. 300000 INSERCIONES SINCRONIZADAS (SQL Server -> Hash -> AVL)
+   Insertadas: 300000 | Fallidas: 0
+   Tiempo total: 572.3 s (524 inserciones por segundo)
+   Tiempo por insercion (incluye SQL Server) (300000 operaciones)
+      Promedio:      1813.59 us
+      Mediana:       882.50 us
+      Percentil 99:  17258.50 us
+      Peor caso:     1171469.00 us
+   Registros en memoria ahora: 1300000
+   Memoria Hash + AVL ahora:   300.0 MB
+   Nombres distintos: 8000 | Altura AVL: 16 | AVL valido: True
+
+   ESTADISTICAS DE LA TABLA HASH
+     Capacidad (casillas):           1000003
+     Elementos almacenados:          1300000
+     Factor de carga (n / m):        1.3000
+     Casillas ocupadas:              999261
+     Casillas vacias:                742 (0.07 %)
+     Colisiones (elementos que no son primeros en su lista): 300739
+     Longitud promedio de listas ocupadas: 1.3010
+     Lista mas larga (peor caso):    6 nodos
+     Comparaciones promedio en busqueda exitosa: 1.2658
+   
+     Distribucion de longitudes de lista:
+       Longitud 0: 742 casillas (0.07 %)
+       Longitud 1: 739286 casillas (73.93 %)
+       Longitud 2: 222970 casillas (22.30 %)
+       Longitud 3: 33522 casillas (3.35 %)
+       Longitud 4: 3230 casillas (0.32 %)
+       Longitud 5: 230 casillas (0.02 %)
+       Longitud 6: 23 casillas (0.00 %)
+
+3. 1000 BUSQUEDAS ALEATORIAS POR DNI
+   Encontrados: 1000 de 1000
+   Tabla Hash (1000 operaciones)
+      Promedio:      0.59 us
+      Mediana:       0.50 us
+      Percentil 99:  2.00 us
+      Peor caso:     16.20 us
+   Comparacion: SQL Server (clave primaria) (1000 operaciones)
+      Promedio:      1187.88 us
+      Mediana:       542.30 us
+      Percentil 99:  3022.10 us
+      Peor caso:     544902.60 us
+
+4. 500 BUSQUEDAS POR NOMBRES (arbol AVL, paginas de 30 como la interfaz)
+   Todas las busquedas por nombre (500 operaciones)
+      Promedio:      285.69 us
+      Mediana:       32.90 us
+      Percentil 99:  1830.40 us
+      Peor caso:     2756.10 us
+   A) Nombre completo (Paterno Materno + Nombre) (125 operaciones)
+      Promedio:      12.69 us
+      Mediana:       11.10 us
+      Percentil 99:  23.40 us
+      Peor caso:     23.60 us
+      Coincidencias promedio: 162 | Nodos visitados promedio: 33
+   B) Dos apellidos (Paterno Materno) (125 operaciones)
+      Promedio:      10.54 us
+      Mediana:       9.40 us
+      Percentil 99:  19.60 us
+      Peor caso:     45.20 us
+      Coincidencias promedio: 3246 | Nodos visitados promedio: 33
+   C) Apellido paterno (125 operaciones)
+      Promedio:      69.41 us
+      Mediana:       55.40 us
+      Percentil 99:  149.10 us
+      Peor caso:     228.50 us
+      Coincidencias promedio: 65002 | Nodos visitados promedio: 412
+   D) Solo nombre (recorrido completo del arbol) (125 operaciones)
+      Promedio:      1050.12 us
+      Mediana:       947.70 us
+      Percentil 99:  2452.20 us
+      Peor caso:     2756.10 us
+      Coincidencias promedio: 65016 | Nodos visitados promedio: 8000
+   Comparacion: SQL Server, apellido paterno con LIKE (20 operaciones)
+      Promedio:      767971.85 us
+      Mediana:       763590.10 us
+      Percentil 99:  1177218.30 us
+      Peor caso:     1177218.30 us
+
+5. 1000 ELIMINACIONES SINCRONIZADAS (SQL Server -> Hash -> AVL)
+   Eliminadas: 1000 de 1000
+   Tiempo por eliminacion (incluye SQL Server) (1000 operaciones)
+      Promedio:      1033.02 us
+      Mediana:       951.40 us
+      Percentil 99:  3043.00 us
+      Peor caso:     22050.70 us
+   Registros activos al cierre: 1299000
+   Nombres distintos: 8000 | Altura AVL: 16 | AVL valido: True
+
+6. LIMPIEZA: SQL Server vuelve al millon original
+   Filas de prueba borradas: 299000
+   Registros en SQL Server:  1000000 (igual que al inicio, correcto)

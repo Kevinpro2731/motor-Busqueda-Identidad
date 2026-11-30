@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="es-PE">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#071013" name="theme-color"/>
+<meta content="Motor de búsqueda de identidades sintéticas. Proyecto académico de la Universidad Nacional de Trujillo." name="description"/>
+<title>Motor de Identidad · Universidad Nacional de Trujillo</title>
+<link href="app.css" rel="stylesheet"/>
+</head>
+<body>
+<a class="skip" href="#buscador">Saltar al buscador</a>
+<header class="site-header">
+<div class="frame header-inner">
+<a aria-label="Identidad, inicio" class="brand" href="#recorrido">
+<span aria-hidden="true" class="brand-mark"><i></i></span>
+<span>IDENTIDAD<span class="brand-stop">.</span></span>
+</a>
+<nav aria-label="Navegación principal" class="main-nav"><a href="#recorrido" id="nav-recorrido">Inicio</a><a href="#arquitectura" id="nav-arquitectura">Motor</a><a href="#buscador" id="nav-consultas">Consultas</a><a href="#registros" id="nav-registros">Registros</a><a href="#evidencia" id="nav-evidencia">Rendimiento</a><a href="#equipo" id="nav-equipo">Equipo</a></nav>
+<div class="header-actions">
+<span class="connection" role="status">
+<span aria-hidden="true" class="connection-dot" id="connection-dot"></span>
+<span id="connection-label">Conectando…</span>
+</span>
+<a class="button header-button" href="#registros" id="new-record"><span aria-hidden="true" class="glyph plus"></span> Alta de registro</a>
+</div>
+</div>
+</header><div aria-hidden="true" class="scroll-progress"><i id="scroll-bar"></i></div><aside aria-label="Secciones" class="chapter-rail"><a aria-label="Inicio" href="#recorrido"><span>01</span></a><a aria-label="Motor" href="#arquitectura"><span>02</span></a><a aria-label="Consultas" href="#buscador"><span>03</span></a><a aria-label="Registros" href="#registros"><span>04</span></a><a aria-label="Rendimiento" href="#evidencia"><span>05</span></a><a aria-label="Equipo" href="#equipo"><span>06</span></a></aside>
+<div class="demo-notice"><strong>Demostración autónoma</strong> · Datos ficticios guardados en este navegador. Para usar los índices Hash y AVL reales, inicia el motor .NET y abre http://localhost:8080.</div>
+<main id="principal" tabindex="-1">
+<div id="consultas-view">
+<section aria-labelledby="consultas-titulo" class="dashboard-hero chapter" data-chapter="01" id="recorrido" tabindex="-1">
+<div class="frame hero-grid">
+<div class="hero-copy">
+<p class="eyebrow"><span class="signal-mark"></span> UNT / INFORMÁTICA / UNIDAD III</p><div class="hero-kicker">MOTOR DE IDENTIDAD <span> / 2026</span></div>
+<h1 id="consultas-titulo">Cada identidad.<br/><em>En su lugar.</em></h1>
+<p class="hero-description">Motor de Búsqueda Nacional de Identidad. Un sistema académico que conecta SQL Server con índices de alto rendimiento en memoria.</p><div class="hero-meta"><span><b>01</b> / PROYECTO ACADÉMICO</span><span><b>03</b> / UNIDAD</span></div>
+<div class="course-line"><span>Organización de Archivos</span><span>Mg. Max Leovigildo Castro Rodríguez</span></div>
+<div class="hero-actions"><a class="button primary" href="#buscador">Consultar padrón <span class="arrow-icon arrow-down-right"></span></a><a class="button outline" href="#equipo">Conocer al equipo</a></div><a class="scroll-cue" href="#arquitectura"><span>↓</span> DESPLÁZATE PARA EXPLORAR</a>
+</div>
+<div aria-label="Arquitectura del motor" class="engine-card">
+<div class="engine-head"><span class="eyebrow">ARQUITECTURA HÍBRIDA</span><span class="engine-version">C# · .NET 8</span></div>
+<div class="engine-node engine-source"><span class="node-symbol">▤</span><div><strong>SQL Server</strong><small>Almacenamiento permanente</small></div></div>
+<div class="engine-connector"></div>
+<div class="engine-branches"><div class="engine-node"><span class="node-symbol">#</span><div><strong>Hash</strong><small>Clave DNI</small></div></div><div class="engine-node"><span class="node-symbol">⌘</span><div><strong>AVL</strong><small>Apellidos</small></div></div></div>
+<div class="engine-connector"></div>
+<div class="engine-node engine-output"><span class="node-symbol">↳</span><div><strong>Índices secundarios y resultados</strong><small>Consultas nominales y fichas</small></div></div>
+<div class="engine-caption"><span class="pulse-dot"></span> DIAGRAMA CONCEPTUAL · HASH + AVL</div></div>
+</div>
+</section><section aria-labelledby="arch-title" class="chapter architecture" data-chapter="02" id="arquitectura"><div class="frame"><p class="eyebrow"><span class="signal-mark"></span> 02 / Cómo funciona</p><h2 id="arch-title">Dos estructuras.<br/><em>Un solo motor.</em></h2><p class="section-lead">La organización híbrida selecciona una ruta de acceso según el tipo de consulta. SQL Server conserva los registros de forma permanente.</p><div class="arch-grid"><article class="arch-card"><div class="arch-label"><span>01 / ACCESO DIRECTO</span><span>HASH</span></div><div aria-hidden="true" class="hash-visual"><span> DNI</span><b>→</b><div><i></i><i class="lit"></i><i></i><i></i><i></i></div><b>→</b><span class="chip">FICHA</span></div><h3>Tabla Hash</h3><p>Busca un DNI exacto mediante una función de dispersión y encadenamiento de colisiones.</p><a data-route="dni" href="#buscador">Probar búsqueda por DNI ↗</a></article><article class="arch-card"><div class="arch-label"><span>02 / ACCESO ORDENADO</span><span>AVL</span></div><svg aria-hidden="true" class="avl-visual" viewbox="0 0 300 100"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M150 21 L76 55 M150 21 L224 55 M76 55 L40 86 M76 55 L112 86 M224 55 L188 86 M224 55 L260 86"></path></g><g fill="#112a30" stroke="#58e4c9" stroke-width="1.5"><circle cx="150" cy="21" r="15"></circle><circle cx="76" cy="55" r="13"></circle><circle cx="224" cy="55" r="13"></circle><circle cx="40" cy="86" r="9"></circle><circle cx="112" cy="86" r="9"></circle><circle cx="188" cy="86" r="9"></circle><circle cx="260" cy="86" r="9"></circle></g></svg><h3>Árbol AVL</h3><p>Organiza claves nominales mediante un árbol balanceado; permite búsquedas ordenadas y por prefijo de apellidos.</p><a data-route="nombres" href="#buscador">Probar búsqueda nominal ↗</a></article></div><div class="arch-foot"><span>▤   SQL SERVER</span><span>↔</span><span>ÍNDICES SECUNDARIOS</span><span>↔</span><span>API HTTP / ASP.NET Core</span></div></div></section>
+<div aria-labelledby="buscar-titulo" class="workspace chapter" data-chapter="03" id="buscador" tabindex="-1">
+<div class="frame">
+<div class="workspace-intro">
+<div>
+<p class="eyebrow"><span aria-hidden="true" class="signal-mark"></span> Consulta de identidades</p>
+<h2 id="buscar-titulo">Consulta de <em>identidades.</em></h2>
+</div>
+<div class="workspace-tools"><p>Consulta de identidades de prueba.</p><div class="mode-control"><label for="data-mode">Fuente de datos</label><select id="data-mode"><option value="demo">Demostración local</option><option value="motor">Motor .NET (servidor)</option></select></div><p class="mode-hint" id="mode-hint" role="status"></p><button class="button outline small" id="refresh-status" type="button">↻ Actualizar métricas</button></div>
+</div>
+<dl aria-label="Estado de los índices" class="metrics">
+<div class="metric">
+<span aria-hidden="true" class="metric-icon"><span class="glyph people"></span></span>
+<div><dt>Registros activos</dt><dd id="active-count">—</dd></div>
+</div>
+<div class="metric">
+<span aria-hidden="true" class="metric-icon">#</span>
+<div><dt>Cubetas Hash</dt><dd id="bucket-count">—</dd></div>
+</div>
+<div class="metric">
+<span aria-hidden="true" class="metric-icon"><span class="glyph tree"></span></span>
+<div><dt>Altura AVL</dt><dd id="tree-height">—</dd></div>
+</div>
+</dl>
+<div aria-label="Información de la base" class="live-details"><span>Altas acumuladas <strong id="total-adds">—</strong></span><span>Bajas acumuladas <strong id="total-deletes">—</strong></span><span>Tamaño de datos <strong id="file-size">—</strong></span><span id="last-update">Iniciando…</span></div>
+<section aria-label="Filtros de búsqueda" class="panel search-panel">
+<div class="search-heading">
+<div aria-label="Modalidad de búsqueda" class="tabs" role="tablist">
+<button aria-controls="search-panel" aria-selected="true" data-mode="nombres" id="tab-nombres" role="tab" type="button">Apellidos y nombres</button>
+<button aria-controls="search-panel" aria-selected="false" data-mode="dni" id="tab-dni" role="tab" tabindex="-1" type="button">Por DNI</button>
+<button aria-controls="search-panel" aria-selected="false" data-mode="combinada" id="tab-combinada" role="tab" tabindex="-1" type="button">Combinada</button>
+</div>
+</div>
+<div aria-labelledby="tab-nombres" id="search-panel" role="tabpanel">
+<form class="search-form" data-mode="nombres" id="search-form">
+<label hidden="" id="search-dni-field">DNI<input autocomplete="off" disabled="" id="search-dni" inputmode="numeric" maxlength="8" name="dni" pattern="[0-9]{8}" placeholder="8 dígitos"/></label>
+<label data-name-field="">Apellidos<input autocomplete="off" id="search-surnames" maxlength="80" name="apellidos" placeholder="Ej. García"/></label>
+<label data-name-field="">Nombres<input autocomplete="off" id="search-names" maxlength="80" name="nombres" placeholder="Ej. Valeria"/></label>
+<label data-name-field="">Coincidencia<select id="search-match" name="modo">
+<option value="prefijo">Empieza con</option>
+<option value="contiene">Contiene</option>
+<option value="exacta">Exacta</option>
+</select></label>
+<button class="button primary" id="search-button" type="submit"><span aria-hidden="true" class="glyph search"></span> Buscar</button>
+</form>
+</div>
+<p class="field-error" hidden="" id="search-error" role="alert"></p>
+<div class="examples">
+<span>Ejemplos</span>
+<button class="example mono" data-example="dni" data-value="00000001" type="button">00000001</button>
+<button class="example" data-example="apellidos" data-value="García" type="button">García</button>
+<button class="example" data-example="nombres" data-value="Lucía" type="button">Lucía</button>
+</div>
+</section>
+<section aria-labelledby="resultados-titulo" class="panel results-panel" data-state="idle" id="resultados" tabindex="-1">
+<div class="panel-head">
+<div><h2 id="resultados-titulo">Resultados</h2><p id="result-summary" role="status">Las coincidencias aparecerán aquí.</p></div>
+<div class="result-badges" hidden="" id="result-badges">
+<span class="badge index" id="result-index"></span>
+<span class="badge time mono" id="result-time" title="Tiempo de consulta medido en la fuente seleccionada"></span>
+<button class="button outline small" hidden="" id="export-results" type="button">Exportar página CSV</button>
+</div>
+</div>
+<div class="table-wrap" hidden="" id="result-table">
+<table>
+<caption class="sr-only">Registros encontrados, ordenados por apellidos, nombres y DNI</caption>
+<thead><tr><th scope="col">DNI</th><th scope="col">Apellidos</th><th scope="col">Nombres</th><th scope="col"><span class="sr-only">Acción</span></th></tr></thead>
+<tbody id="result-body"></tbody>
+</table>
+</div>
+<div class="empty" hidden="" id="result-empty">
+<span aria-hidden="true" class="metric-icon"><span class="glyph search"></span></span>
+<strong id="empty-title">Sin coincidencias</strong>
+<p id="empty-description">Revisa los datos o cambia el tipo de coincidencia.</p>
+</div>
+<nav aria-label="Páginas de resultados" class="pagination" hidden="" id="pagination">
+<span class="mono" id="page-label"></span>
+<div>
+<button class="button outline small" id="previous" type="button">‹ Anterior</button>
+<button class="button outline small" id="next" type="button">Siguiente ›</button>
+</div>
+</nav>
+</section>
+<noscript><p class="field-error">Activa JavaScript para consultar y administrar registros en el motor local.</p></noscript>
+</div>
+</div><section aria-labelledby="registros-titulo" class="chapter" data-chapter="04" id="registros-view">
+<div class="frame management" id="registros" tabindex="-1">
+<div class="workspace-intro">
+<div>
+<p class="eyebrow"><span aria-hidden="true" class="signal-mark"></span> Administración del padrón</p>
+<h2 id="registros-titulo">Gestión de <em>registros.</em></h2>
+</div>
+<p>Da de alta una identidad ficticia o revisa su ficha antes de darla de baja.</p>
+</div>
+<div class="management-grid">
+<section aria-labelledby="alta-titulo" class="panel manage-panel">
+<span aria-hidden="true" class="metric-icon"><span class="glyph plus"></span></span>
+<h2 id="alta-titulo">Alta de registro</h2>
+<p class="muted">Asigna un DNI único de ocho dígitos.</p>
+<form id="create-form">
+<label>DNI<input autocomplete="off" id="create-dni" inputmode="numeric" maxlength="8" name="dni" pattern="[0-9]{8}" placeholder="Ej. 00001234" required=""/></label>
+<label>Apellidos<input autocomplete="off" maxlength="80" name="apellidos" placeholder="Ej. Vega Ríos" required=""/></label>
+<label>Nombres<input autocomplete="off" maxlength="80" name="nombres" placeholder="Ej. Lucía Elena" required=""/></label>
+<p class="field-error" hidden="" id="create-error" role="alert"></p>
+<button class="button primary" type="submit">Guardar registro <span aria-hidden="true" class="arrow-icon"></span></button>
+</form>
+</section>
+<section aria-labelledby="baja-titulo" class="panel manage-panel">
+<span aria-hidden="true" class="metric-icon"><span class="glyph search"></span></span>
+<h2 id="baja-titulo">Buscar para dar de baja</h2>
+<p class="muted">Consulta el DNI y abre la ficha para confirmar.</p>
+<form id="lookup-form">
+<label>DNI<input autocomplete="off" inputmode="numeric" maxlength="8" name="dni" pattern="[0-9]{8}" placeholder="8 dígitos" required=""/></label>
+<p class="field-error" hidden="" id="lookup-error" role="alert"></p>
+<button class="button outline" type="submit">Abrir ficha <span aria-hidden="true" class="arrow-icon"></span></button>
+</form>
+</section>
+</div>
+</div>
+</section>
+<section aria-labelledby="evidencia-titulo" class="evidence chapter" data-chapter="05" id="evidencia" tabindex="-1">
+<div class="frame evidence-inner">
+<div>
+<p class="eyebrow"><span aria-hidden="true" class="signal-mark"></span> Prueba académica</p>
+<h2 id="evidencia-titulo">Rendimiento<br/><em>del motor.</em></h2>
+<p>Prueba de estrés del motor .NET (Hash + AVL + SQL Server) con 1 000 000 de registros iniciales, 300 000 altas sincronizadas, 1 000 búsquedas aleatorias por DNI, 500 búsquedas por nombres y 1 000 bajas. Medido el 29/11/2026 en Intel Core i3-8130U, 8 GB RAM, Windows 10, .NET 8 (Release) y SQL Server 2025.</p>
+</div>
+<dl class="evidence-stats">
+<div><dt>Registros activos al cierre</dt><dd>1 299 000</dd></div>
+<div><dt>Búsqueda por DNI · promedio</dt><dd>0,39 <span>µs</span></dd></div>
+<div><dt>Búsqueda nominal · promedio</dt><dd>212,87 <span>µs</span></dd></div>
+</dl>
+</div>
+</section>
+<section aria-labelledby="team-title" class="team-section chapter" data-chapter="06" id="equipo" tabindex="-1">
+<div class="frame">
+<p class="eyebrow"><span class="signal-mark"></span> EQUIPO ACADÉMICO / UNT</p>
+<h2 id="team-title">Detrás del <em>proyecto.</em></h2>
+<p class="team-description">Universidad Nacional de Trujillo · Facultad de Ciencias Físicas y Matemáticas · Escuela Profesional de Informática · Sección A</p>
+<div class="team-grid">
+<article class="team-member"><span class="member-number">01</span><span class="member-avatar">JD</span><div><strong>Julca Davila Ricky</strong><small>Integrante del proyecto</small></div></article>
+<article class="team-member"><span class="member-number">02</span><span class="member-avatar">SF</span><div><strong>Silvestre Ferrer Jeffran</strong><small>Integrante del proyecto</small></div></article>
+<article class="team-member"><span class="member-number">03</span><span class="member-avatar">BA</span><div><strong>Benites Alejandria Cesar Leandro</strong><small>Integrante del proyecto</small></div></article>
+<article class="team-member"><span class="member-number">04</span><span class="member-avatar">BM</span><div><strong>Burgos Mendoza Cristian Albert</strong><small>Integrante del proyecto</small></div></article>
+<article class="team-member"><span class="member-number">05</span><span class="member-avatar">CC</span><div><strong>Castillo Cisneros Kiara Marley</strong><small>Integrante del proyecto</small></div></article>
+<article class="team-member"><span class="member-number">06</span><span class="member-avatar">CV</span><div><strong>Carranza Vargas Kevin Alexis</strong><small>Integrante del proyecto</small></div></article>
+</div>
+<div class="teacher-card"><span class="node-symbol">◇</span><div><small>DOCENTE DEL CURSO</small><strong>Mg. Max Leovigildo Castro Rodríguez</strong><p>Organización de Archivos · III unidad</p></div></div>
+</div>
+</section>
+</div>
+
+</main>
+<footer class="site-footer">
+<div class="frame footer-inner">
+<a aria-label="Identidad, inicio" class="brand" href="#recorrido">
+<span aria-hidden="true" class="brand-mark"><i></i></span>
+<span>IDENTIDAD<span class="brand-stop">.</span></span>
+</a>
+<p>Organización de Archivos · UNT · III unidad · Proyecto académico con datos sintéticos</p>
+<a href="#evidencia">Rendimiento <span aria-hidden="true" class="arrow-icon"></span></a>
+</div>
+</footer>
+<dialog aria-labelledby="dialog-title" id="record-dialog">
+<div class="dialog-head">
+<div aria-hidden="true" class="avatar big" id="record-avatar"></div>
+<button aria-label="Cerrar ficha" autofocus="" class="icon-button" id="dialog-close" type="button">×</button>
+</div>
+<p class="eyebrow">Registro sintético</p>
+<h2 id="dialog-title">Ficha del registro</h2>
+<dl class="record-fields">
+<div><dt>DNI</dt><dd class="mono" id="record-dni"></dd></div>
+<div><dt>Apellidos</dt><dd id="record-surnames"></dd></div>
+<div><dt>Nombres</dt><dd id="record-names"></dd></div>
+</dl>
+<p class="delete-prompt" hidden="" id="delete-prompt">¿Confirmas la baja de este DNI?</p>
+<p class="field-error" hidden="" id="delete-error" role="alert"></p>
+<div class="dialog-actions">
+<button class="button outline" id="cancel-delete" type="button">Cerrar</button>
+<button class="button danger" id="confirm-delete" type="button">Dar de baja</button>
+</div>
+</dialog>
+<div aria-live="polite" class="toast" hidden="" id="toast" role="status"></div>
+<script defer="True" src="app.js"></script>
+</body>
+</html>

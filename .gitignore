@@ -1,0 +1,11 @@
+# Archivos que genera la compilacion (se vuelven a crear con dotnet build)
+bin/
+obj/
+
+# Archivos de Visual Studio / VS Code del usuario
+.vs/
+*.user
+*.suo
+
+# Comprimidos que se usaron para pasar el codigo
+*.zip
